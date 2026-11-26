@@ -4,8 +4,6 @@ import { useState, useEffect } from 'react'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 
-const PIN = '2026'
-
 const NAV_ITEMS = [
   { href: '/admin', label: 'Home', icon: 'M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6' },
   { href: '/admin/leads', label: 'Leads', icon: 'M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z' },
@@ -17,32 +15,81 @@ const NAV_ITEMS = [
 export default function AdminLayout({ children }) {
   const [authed, setAuthed] = useState(false)
   const [pin, setPin] = useState('')
-  const [error, setError] = useState(false)
+  const [pinLength, setPinLength] = useState(6)
+  const [error, setError] = useState('')
+  const [submitting, setSubmitting] = useState(false)
   const [checking, setChecking] = useState(true)
   const pathname = usePathname()
 
+  // Ask the server whether this browser already has a valid admin session
   useEffect(() => {
-    if (typeof window !== 'undefined') {
-      if (sessionStorage.getItem('gtc_admin') === 'true') {
-        setAuthed(true)
-      }
-      setChecking(false)
-    }
+    let cancelled = false
+    fetch('/api/admin/auth', { cache: 'no-store' })
+      .then(r => r.json())
+      .then(d => {
+        if (cancelled) return
+        setAuthed(Boolean(d.authed))
+        if (d.length) setPinLength(d.length)
+        if (d.configured === false) setError('Admin PIN is not set up on the server yet.')
+      })
+      .catch(() => { if (!cancelled) setError('Could not reach the server. Refresh to try again.') })
+      .finally(() => { if (!cancelled) setChecking(false) })
+    return () => { cancelled = true }
   }, [])
 
-  const handlePinChange = (val) => {
-    const clean = val.replace(/\D/g, '').slice(0, 4)
-    setPin(clean)
-    setError(false)
-    if (clean.length === 4) {
-      if (clean === PIN) {
-        setAuthed(true)
-        sessionStorage.setItem('gtc_admin', 'true')
-      } else {
-        setError(true)
-        setTimeout(() => { setPin(''); setError(false) }, 800)
+  // If any admin API call comes back 401 (session expired or PIN changed), return to the PIN screen
+  useEffect(() => {
+    if (typeof window === 'undefined' || window.__gtcAdminFetchPatched) return
+    const original = window.fetch.bind(window)
+    window.fetch = async (input, init) => {
+      const res = await original(input, init)
+      const url = typeof input === 'string' ? input : (input && input.url) || ''
+      if (res.status === 401 && url.includes('/api/admin/') && !url.includes('/api/admin/auth')) {
+        setAuthed(false)
+        setPin('')
       }
+      return res
     }
+    window.__gtcAdminFetchPatched = true
+  }, [])
+
+  const submitPin = async (value) => {
+    setSubmitting(true)
+    try {
+      const res = await fetch('/api/admin/auth', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ pin: value }),
+      })
+      if (res.ok) {
+        setAuthed(true)
+        setPin('')
+        setError('')
+        return
+      }
+      const d = await res.json().catch(() => ({}))
+      setError(d.error || 'Incorrect PIN')
+      setTimeout(() => { setPin(''); if (res.status === 401) setError('') }, 800)
+    } catch {
+      setError('Could not reach the server. Try again.')
+      setTimeout(() => setPin(''), 800)
+    } finally {
+      setSubmitting(false)
+    }
+  }
+
+  const handlePinChange = (val) => {
+    if (submitting) return
+    const clean = val.replace(/\D/g, '').slice(0, pinLength)
+    setPin(clean)
+    if (error && clean.length > 0) setError('')
+    if (clean.length === pinLength) submitPin(clean)
+  }
+
+  const signOut = async () => {
+    await fetch('/api/admin/auth', { method: 'DELETE' }).catch(() => {})
+    setAuthed(false)
+    setPin('')
   }
 
   if (checking) return null
@@ -53,7 +100,7 @@ export default function AdminLayout({ children }) {
         <div className="w-full max-w-[280px] text-center">
           <img src="/icons/gtc-icon-192.png" alt="GTC" className="w-14 h-14 rounded-xl mx-auto mb-6" />
           <div className="flex justify-center gap-3 mb-6">
-            {[0, 1, 2, 3].map(i => (
+            {Array.from({ length: pinLength }, (_, i) => i).map(i => (
               <div
                 key={i}
                 className={'w-3 h-3 rounded-full transition-all duration-200 ' + (
@@ -66,7 +113,7 @@ export default function AdminLayout({ children }) {
           <input
             type="tel"
             inputMode="numeric"
-            maxLength={4}
+            maxLength={pinLength}
             value={pin}
             onChange={(e) => handlePinChange(e.target.value)}
             autoFocus
@@ -98,7 +145,7 @@ export default function AdminLayout({ children }) {
               ))}
             </div>
           </label>
-          {error && <p className="text-red-400 text-xs mt-4">Incorrect PIN</p>}
+          {error && <p className="text-red-400 text-xs mt-4">{error}</p>}
         </div>
       </div>
     )
@@ -129,7 +176,10 @@ export default function AdminLayout({ children }) {
                 ))}
               </nav>
             </div>
-            <Link href="/" className="text-white/30 hover:text-white/60 text-xs transition-colors">View Site</Link>
+            <div className="flex items-center gap-4">
+              <Link href="/" className="text-white/30 hover:text-white/60 text-xs transition-colors">View Site</Link>
+              <button onClick={signOut} className="text-white/30 hover:text-white/60 text-xs transition-colors">Sign Out</button>
+            </div>
           </div>
         </div>
       </header>
