@@ -1,22 +1,25 @@
 import type { Metadata, Viewport } from 'next'
-import { EB_Garamond, Jost } from 'next/font/google'
+import localFont from 'next/font/local'
 import './globals.css'
 import LayoutWrapper from '@/components/LayoutWrapper'
 
-// Matched to the logo: Garamond-style wordmark over a light geometric sans
-const garamond = EB_Garamond({
-  subsets: ['latin'],
+// Matched to the logo: Garamond-style wordmark over a light geometric sans.
+// Self-hosted from app/fonts so builds never depend on downloading from Google.
+const garamond = localFont({
+  src: [
+    { path: './fonts/eb-garamond-latin-wght-normal.woff2', weight: '400 800', style: 'normal' },
+    { path: './fonts/eb-garamond-latin-wght-italic.woff2', weight: '400 800', style: 'italic' },
+  ],
   variable: '--font-garamond',
   display: 'swap',
-  weight: ['400', '500', '600'],
-  style: ['normal', 'italic'],
+  fallback: ['Georgia', 'serif'],
 })
 
-const jost = Jost({
-  subsets: ['latin'],
+const jost = localFont({
+  src: [{ path: './fonts/jost-latin-wght-normal.woff2', weight: '100 900', style: 'normal' }],
   variable: '--font-jost',
   display: 'swap',
-  weight: ['300', '400', '500', '600'],
+  fallback: ['system-ui', 'sans-serif'],
 })
 
 export const metadata: Metadata = {
