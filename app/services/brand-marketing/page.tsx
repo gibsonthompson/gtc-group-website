@@ -1,140 +1,73 @@
-import Link from 'next/link'
+import PageHero from '@/components/PageHero'
 import WebsiteSignupForm from '@/components/WebsiteSignupForm'
 
 export const metadata = {
-  title: 'Online Presence & Brand — Carrier Websites | The GTC Group',
-  description: 'Professional websites and digital presence management for carrier operations. Shipper verification, SEO, and Google Business Profile setup.',
+  title: 'Carrier Websites and Google Business Profiles | The GTC Group',
+  description:
+    'Websites for trucking fleets that pass shipper and broker vetting, take quote requests and bring in driver applications. Plus Google Business Profile setup and management.',
 }
+
+// Every part of the site has a job: freight in, drivers in, or vetting passed
+const BUILDS = [
+  { group: 'Freight', color: 'bg-gold-500', title: 'Shipper Quote Requests', body: 'Origin, destination, equipment, weight and frequency, sent straight to your inbox and phone.' },
+  { group: 'Freight', color: 'bg-gold-500', title: 'Dedicated Lane Inquiries', body: 'A separate path for shippers who want recurring capacity on a lane, the most valuable request you can get.' },
+  { group: 'Vetting', color: 'bg-navy-700', title: 'Verification Details', body: 'MC and DOT numbers, insurance certificate and safety rating, laid out the way shippers and brokers check them.' },
+  { group: 'Vetting', color: 'bg-navy-700', title: 'Broker Carrier Packet', body: 'W-9, COI and authority available on request, so setup with a new broker takes minutes instead of an email chain.' },
+  { group: 'Drivers', color: 'bg-steel-500', title: 'Driver Applications', body: 'CDL class, experience, endorsements and home base collected up front, for the hiring you are always doing.' },
+  { group: 'Drivers', color: 'bg-steel-500', title: 'Google Business Profile', body: 'Set up, verified and kept current, so your company shows up correctly when anyone searches for it.' },
+]
 
 export default function BrandMarketingPage() {
   return (
     <>
-      {/* ── HERO ── */}
-      <section className="relative bg-navy-900 overflow-hidden pt-32 md:pt-40 pb-16 md:pb-24">
-        <div className="absolute inset-0 bg-grid-pattern bg-grid" />
-        <div className="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-transparent via-gold-500 to-transparent" />
-        <div className="relative z-10 max-w-[1100px] mx-auto px-6">
-          <nav className="flex items-center gap-2 font-display text-[12px] text-white/30 mb-8">
-            <Link href="/" className="hover:text-white/60 transition-colors">Home</Link>
-            <span>/</span>
-            <Link href="/#services" className="hover:text-white/60 transition-colors">Services</Link>
-            <span>/</span>
-            <span className="text-gold-500">Online Presence & Brand</span>
-          </nav>
-          <div className="flex items-center gap-3 mb-4">
-            <div className="h-[1px] w-6 bg-gold-500" />
-            <span className="font-display text-[11px] font-semibold tracking-[0.18em] uppercase text-gold-500">Online Presence & Brand</span>
-          </div>
-          <h1 className="font-display text-[28px] md:text-[38px] lg:text-[42px] font-extrabold text-white leading-[1.15] tracking-[-0.025em] max-w-[640px] mb-5">
-            Carrier Websites, Google Business Profiles & Digital Verification
-          </h1>
-          <p className="font-display text-[15px] md:text-[16px] font-normal text-white/50 leading-[1.75] max-w-[520px] mb-8">
-            Shippers and AI-powered screening tools now verify carriers online before awarding freight. We build and manage the digital presence that meets that requirement.
+      <PageHero
+        title="A Website That Passes the Check Before the Call"
+        intro="Shippers and brokers look a carrier up before awarding freight, and fraud screening has made that check stricter. We build and run the site and Google profile that clear it, and turn visitors into quote requests and driver applications."
+      >
+        <a href="#request" className="btn btn-primary">Request a Website</a>
+      </PageHero>
+
+      <section className="py-20 md:py-28">
+        <div className="wrap">
+          <h2 className="max-w-[20ch] text-[36px] md:text-[48px]">Every Page Has a Job</h2>
+          <p className="mt-5 max-w-[60ch] text-[17px] leading-relaxed text-steel-500">
+            A contact page alone leaves freight and drivers on the table. Each site we build brings in work, brings in drivers, or answers the vetting questions before they are asked.
           </p>
-          <a href="#request" className="btn btn-primary">Request a Website</a>
-        </div>
-      </section>
 
-      {/* ── THE PROBLEM ── */}
-      <section className="py-20 md:py-28 bg-cream-100">
-        <div className="max-w-[1100px] mx-auto px-6">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-14 lg:gap-20 items-start">
-            <div>
-              <div className="flex items-center gap-3 mb-4">
-                <div className="h-[1px] w-6 bg-gold-500" />
-                <span className="font-display text-[11px] font-semibold tracking-[0.18em] uppercase text-gold-600">Context</span>
-              </div>
-              <h2 className="font-display text-[24px] md:text-[28px] font-extrabold text-navy-900 leading-[1.2] tracking-[-0.02em] mb-5">
-                Carriers without a digital presence are being filtered out of shipper workflows.
-              </h2>
-              <div className="space-y-4 font-display text-[15px] font-normal text-navy-900/55 leading-[1.75]">
-                <p>
-                  Following the double-brokering fraud wave, shippers and freight brokers actively verify carrier identity online before awarding freight. AI-powered carrier screening platforms now filter out companies with no digital footprint.
-                </p>
-                <p>
-                  The standard for verification includes a professional website with MC/DOT numbers, insurance documentation, safety records, fleet capabilities, and a contact form. A Google Business Profile with verified location and reviews is increasingly expected as well.
-                </p>
-                <p className="text-navy-900/70 font-medium">
-                  Most carriers have neither. A well-built site and verified profile immediately places a carrier in the top tier of online visibility.
-                </p>
-              </div>
-            </div>
-
-            <div className="space-y-4">
-              {[
-                { stat: '80%', label: 'of shippers research carriers online before contracting' },
-                { stat: '70%', label: 'of independent carriers have no website' },
-                { stat: '60%', label: 'of shippers will not call a carrier they cannot verify online' },
-              ].map((item) => (
-                <div key={item.label} className="bg-white border border-navy-900/[0.06] p-5 flex items-start gap-4">
-                  <span className="font-display text-[28px] font-extrabold text-gold-500 leading-none min-w-[64px]">{item.stat}</span>
-                  <span className="font-display text-[13px] text-navy-900/50 leading-[1.6] pt-1.5">{item.label}</span>
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* ── WHAT WE BUILD ── */}
-      <section className="py-20 md:py-28 bg-navy-900">
-        <div className="max-w-[1100px] mx-auto px-6">
-          <div className="flex items-center gap-3 mb-4">
-            <div className="h-[1px] w-6 bg-gold-500" />
-            <span className="font-display text-[11px] font-semibold tracking-[0.18em] uppercase text-gold-500">Deliverables</span>
-          </div>
-          <h2 className="font-display text-[24px] md:text-[28px] font-extrabold text-white leading-[1.2] tracking-[-0.02em] mb-12 max-w-[500px]">
-            Website, verification, and search presence — built for carriers.
-          </h2>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+          <div className="mt-8 flex flex-wrap gap-2 text-[13px]">
             {[
-              { title: 'Custom Website', body: 'Designed for your operation — fleet details, service areas, and capabilities. Not a template.' },
-              { title: 'MC/DOT Verification', body: 'Authority numbers, insurance certificates, and safety ratings displayed for shipper due diligence.' },
-              { title: 'Mobile Optimized', body: 'Responsive design built for the devices shippers actually use to research carriers.' },
-              { title: 'SEO Configuration', body: 'Structured for search visibility in your operating lanes and service region.' },
-              { title: 'Quote Request Forms', body: 'Shipper-facing forms that convert site visitors into rate inquiries.' },
-              { title: 'Google Business Profile', body: 'Setup, verification, and ongoing management. Verified listing in local search and Maps.' },
-            ].map((item) => (
-              <div key={item.title} className="bg-white/[0.03] border border-white/[0.06] p-5">
-                <h3 className="font-display text-[14px] font-bold text-white mb-1.5">{item.title}</h3>
-                <p className="font-display text-[13px] font-normal text-white/35 leading-[1.7]">{item.body}</p>
-              </div>
+              ['bg-gold-500', 'Brings in freight'],
+              ['bg-navy-700', 'Passes vetting'],
+              ['bg-steel-500', 'Brings in drivers and visibility'],
+            ].map(([c, l]) => (
+              <span key={l} className="inline-flex items-center gap-2 rounded-full border border-navy-900/10 bg-white px-3 py-1.5 text-navy-900">
+                <span className={`h-2 w-2 rounded-full ${c}`} />
+                {l}
+              </span>
             ))}
           </div>
+
+          <ul className="mt-8 grid gap-px overflow-hidden rounded-md border border-navy-900/10 bg-navy-900/10 sm:grid-cols-2 lg:grid-cols-3">
+            {BUILDS.map((b) => (
+              <li key={b.title} className="bg-white p-7">
+                <span className={`block h-1 w-8 rounded-full ${b.color}`} />
+                <h3 className="mt-5 text-[24px] leading-tight">{b.title}</h3>
+                <p className="mt-2 text-[16px] leading-relaxed text-steel-500">{b.body}</p>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 
-      {/* ── FORM ── */}
-      <section id="request" className="py-20 md:py-28 bg-cream-100">
-        <div className="max-w-[640px] mx-auto px-6">
-          <div className="bg-white border border-navy-900/[0.06] p-6 md:p-10">
-            <div className="text-center mb-8">
-              <div className="flex items-center justify-center gap-3 mb-3">
-                <div className="h-[1px] w-6 bg-gold-500" />
-                <span className="font-display text-[11px] font-semibold tracking-[0.18em] uppercase text-gold-600">Get Started</span>
-                <div className="h-[1px] w-6 bg-gold-500" />
-              </div>
-              <h2 className="font-display text-[24px] md:text-[28px] font-extrabold text-navy-900 tracking-[-0.02em] mb-3">Request a Website</h2>
-              <p className="font-display text-[14px] font-normal text-navy-900/45 leading-[1.7]">
-                Provide your details and we&apos;ll follow up with a custom proposal for your operation.
-              </p>
-            </div>
-            <WebsiteSignupForm />
+      <section id="request" className="border-t border-navy-900/10 bg-white py-20 md:py-28">
+        <div className="wrap grid gap-12 lg:grid-cols-[1fr_1.4fr]">
+          <div>
+            <h2 className="max-w-[14ch] text-[36px] md:text-[48px]">Request a Website</h2>
+            <p className="mt-5 max-w-[44ch] text-[17px] leading-relaxed text-steel-500">
+              Tell us about your company and we&apos;ll come back within one business day with a proposal built around your fleet.
+            </p>
           </div>
-        </div>
-      </section>
-
-      {/* ── CTA ── */}
-      <section className="py-20 md:py-28 bg-navy-900">
-        <div className="max-w-[600px] mx-auto px-6 text-center">
-          <h2 className="font-display text-[24px] md:text-[28px] font-extrabold text-white leading-[1.2] tracking-[-0.02em] mb-4">
-            Not sure what you need yet?
-          </h2>
-          <p className="font-display text-[15px] font-normal text-white/45 leading-[1.75] mb-8">
-            Schedule a call and we&apos;ll review your current digital presence — what&apos;s helping, what&apos;s missing, and what to address first.
-          </p>
-          <Link href="/book-call" className="btn btn-primary">Schedule a Call</Link>
+          <WebsiteSignupForm />
         </div>
       </section>
     </>

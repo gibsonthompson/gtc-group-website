@@ -2,111 +2,79 @@
 
 import { useState } from 'react'
 
+const EMPTY = { companyName: '', contactName: '', email: '', phone: '', currentWebsite: '', notes: '' }
+
 export default function WebsiteSignupForm() {
-  const [formData, setFormData] = useState({ companyName: '', contactName: '', email: '', phone: '', currentWebsite: '', notes: '' })
-  const [isSubmitting, setIsSubmitting] = useState(false)
-  const [submitted, setSubmitted] = useState(false)
+  const [form, setForm] = useState(EMPTY)
+  const [sending, setSending] = useState(false)
+  const [sent, setSent] = useState(false)
   const [error, setError] = useState('')
 
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault()
-    setIsSubmitting(true)
-    setError('')
+  const set = (k: keyof typeof EMPTY) => (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) =>
+    setForm((f) => ({ ...f, [k]: e.target.value }))
 
+  async function submit(e: React.FormEvent) {
+    e.preventDefault()
+    setSending(true)
+    setError('')
     try {
-      const response = await fetch('/api/website-signup', {
+      const res = await fetch('/api/website-signup', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(formData),
+        body: JSON.stringify(form),
       })
-      const result = await response.json()
-      if (!response.ok) throw new Error(result.error || 'Something went wrong')
-      setSubmitted(true)
+      const data = await res.json().catch(() => ({}))
+      if (!res.ok) throw new Error(data.error || 'The request did not go through.')
+      setSent(true)
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Failed to submit. Please try again.')
+      setError(`${err instanceof Error ? err.message : 'The request did not go through.'} Try again, or call (770) 533-2544.`)
     } finally {
-      setIsSubmitting(false)
+      setSending(false)
     }
   }
 
-  if (submitted) {
+  if (sent) {
     return (
-      <div className="bg-cream-100 p-8 text-center">
-        <div className="w-14 h-14 bg-green-100 flex items-center justify-center mx-auto mb-4">
-          <svg className="w-7 h-7 text-green-600" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
-            <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
-          </svg>
-        </div>
-        <h3 className="font-display text-[22px] font-black text-navy-900 tracking-[-0.02em] mb-2">Request Received</h3>
-        <p className="font-display text-[14px] text-navy-900/55">
-          We&apos;ll review your information and reach out within 1 business day.
+      <div className="rounded-md border border-navy-900/10 bg-cream-50 p-8">
+        <h3 className="text-[30px]">Request Received</h3>
+        <p className="mt-3 text-[17px] text-steel-500">
+          We&apos;ll reach out to {form.contactName.split(' ')[0] || 'you'} at {form.email} within one business day.
         </p>
       </div>
     )
   }
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-5">
-      <div className="grid md:grid-cols-2 gap-5">
-        {[
-          { id: 'companyName', label: 'Company Name', placeholder: 'ABC Trucking LLC', key: 'companyName' as const },
-          { id: 'contactName', label: 'Contact Name', placeholder: 'John Smith', key: 'contactName' as const },
-          { id: 'email', label: 'Email Address', placeholder: 'john@abctrucking.com', key: 'email' as const, type: 'email' },
-          { id: 'phone', label: 'Phone Number', placeholder: '(555) 123-4567', key: 'phone' as const, type: 'tel' },
-        ].map((field) => (
-          <div key={field.id}>
-            <label htmlFor={field.id} className="block font-display text-[13px] font-bold text-navy-900 mb-2 tracking-[-0.01em]">{field.label} *</label>
-            <input
-              type={field.type || 'text'}
-              id={field.id}
-              required
-              value={formData[field.key]}
-              onChange={(e) => setFormData({ ...formData, [field.key]: e.target.value })}
-              className="w-full px-4 py-3 font-display text-[14px] border border-navy-900/[0.08] focus:border-gold-500 focus:ring-1 focus:ring-gold-500/20 outline-none transition-all bg-white"
-              placeholder={field.placeholder}
-            />
-          </div>
-        ))}
-      </div>
+    <form onSubmit={submit} className="grid gap-5 sm:grid-cols-2">
+      <label className="block">
+        <span className="field-label">Company name</span>
+        <input required value={form.companyName} onChange={set('companyName')} className="field" autoComplete="organization" />
+      </label>
+      <label className="block">
+        <span className="field-label">Your name</span>
+        <input required value={form.contactName} onChange={set('contactName')} className="field" autoComplete="name" />
+      </label>
+      <label className="block">
+        <span className="field-label">Email</span>
+        <input required type="email" value={form.email} onChange={set('email')} className="field" autoComplete="email" />
+      </label>
+      <label className="block">
+        <span className="field-label">Phone</span>
+        <input required type="tel" value={form.phone} onChange={set('phone')} className="field" autoComplete="tel" />
+      </label>
+      <label className="block sm:col-span-2">
+        <span className="field-label">Current website <span className="font-normal text-steel-400">(if you have one)</span></span>
+        <input value={form.currentWebsite} onChange={set('currentWebsite')} className="field" placeholder="www.yourcompany.com" inputMode="url" />
+      </label>
+      <label className="block sm:col-span-2">
+        <span className="field-label">Anything we should know <span className="font-normal text-steel-400">(optional)</span></span>
+        <textarea rows={4} value={form.notes} onChange={set('notes')} className="field py-3" />
+      </label>
 
-      <div>
-        <label htmlFor="currentWebsite" className="block font-display text-[13px] font-bold text-navy-900 mb-2 tracking-[-0.01em]">
-          Current Website <span className="font-normal text-navy-900/30">(if any)</span>
-        </label>
-        <input
-          type="url"
-          id="currentWebsite"
-          value={formData.currentWebsite}
-          onChange={(e) => setFormData({ ...formData, currentWebsite: e.target.value })}
-          className="w-full px-4 py-3 font-display text-[14px] border border-navy-900/[0.08] focus:border-gold-500 focus:ring-1 focus:ring-gold-500/20 outline-none transition-all bg-white"
-          placeholder="https://www.abctrucking.com"
-        />
-      </div>
+      {error && <p className="rounded-[3px] bg-red-50 px-4 py-3 text-[15px] text-red-800 sm:col-span-2">{error}</p>}
 
-      <div>
-        <label htmlFor="notes" className="block font-display text-[13px] font-bold text-navy-900 mb-2 tracking-[-0.01em]">
-          Tell us about your needs <span className="font-normal text-navy-900/30">(optional)</span>
-        </label>
-        <textarea
-          id="notes"
-          rows={3}
-          value={formData.notes}
-          onChange={(e) => setFormData({ ...formData, notes: e.target.value })}
-          className="w-full px-4 py-3 font-display text-[14px] border border-navy-900/[0.08] focus:border-gold-500 focus:ring-1 focus:ring-gold-500/20 outline-none transition-all resize-none bg-white"
-          placeholder="What are you looking for in a new website?"
-        />
-      </div>
-
-      {error && (
-        <div className="bg-red-50 text-red-700 px-4 py-3 font-display text-[13px]">{error}</div>
-      )}
-
-      <button
-        type="submit"
-        disabled={isSubmitting}
-        className="btn btn-primary w-full disabled:opacity-40 disabled:cursor-not-allowed"
-      >
-        {isSubmitting ? 'Submitting...' : 'Request My Website'}
+      <button type="submit" disabled={sending} className="btn btn-primary sm:col-span-2 disabled:opacity-50">
+        {sending ? 'Sending Request' : 'Request a Website'}
       </button>
     </form>
   )

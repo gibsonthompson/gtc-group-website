@@ -1,181 +1,133 @@
 import Link from 'next/link'
+import PageHero from '@/components/PageHero'
+import CtaBand from '@/components/CtaBand'
 
 export const metadata = {
-  title: 'Revenue Growth — Lane Optimization & Shipper Acquisition | The GTC Group',
-  description: 'Rate renegotiation, direct shipper acquisition, and lane optimization for carrier operations. Reduce broker dependency and improve per-load revenue.',
+  title: 'Lane Rate Renegotiation and Direct Shipper Contracts | The GTC Group',
+  description:
+    'We renegotiate your existing lane rates with brokers and shippers, then build direct shipper contracts so less of your freight runs through brokers.',
 }
+
+const LANE_STEPS = [
+  { when: 'You send', title: 'Your Current Lane Sheet', body: 'Routes, rates, equipment and the broker or shipper on each lane. The spreadsheet you already keep is enough.' },
+  { when: 'We call', title: 'Every Broker and Shipper on It', body: 'We negotiate each lane against current market rates and the margin we know the other side is making.' },
+  { when: 'You approve', title: 'Each New Rate', body: 'Nothing changes without your sign-off. The freight, the trucks and the relationships stay exactly as they are.' },
+]
+
+const SHIPPER_STEPS = [
+  { title: 'We Learn Your Network', body: 'Lanes, equipment, capacity and the rate floor you need. We only pursue freight that fits how you already run.' },
+  { title: 'We Prospect and Negotiate', body: 'Our sales team contacts shippers on those lanes, negotiates contract rates and handles the back and forth.' },
+  { title: 'You Own the Relationship', body: 'The contract and the shipper are yours. You approve every deal before a truck is dispatched.' },
+]
+
+const RESULTS = [
+  { value: '15 to 25%', label: 'More revenue on renegotiated lanes' },
+  { value: '3 to 5', label: 'New dedicated lanes in the first 90 days' },
+  { value: '50 to 70%', label: 'Less dependence on brokers' },
+  { value: '30 to 40%', label: 'Fewer deadhead miles' },
+]
 
 export default function RevenueGrowthPage() {
   return (
     <>
-      {/* ── HERO ── */}
-      <section className="relative bg-navy-900 overflow-hidden pt-32 md:pt-40 pb-16 md:pb-24">
-        <div className="absolute inset-0 bg-grid-pattern bg-grid" />
-        <div className="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-transparent via-gold-500 to-transparent" />
-        <div className="relative z-10 max-w-[1100px] mx-auto px-6">
-          <nav className="flex items-center gap-2 font-display text-[12px] text-white/30 mb-8">
-            <Link href="/" className="hover:text-white/60 transition-colors">Home</Link>
-            <span>/</span>
-            <Link href="/#services" className="hover:text-white/60 transition-colors">Services</Link>
-            <span>/</span>
-            <span className="text-gold-500">Revenue Growth</span>
-          </nav>
-          <div className="flex items-center gap-3 mb-4">
-            <div className="h-[1px] w-6 bg-gold-500" />
-            <span className="font-display text-[11px] font-semibold tracking-[0.18em] uppercase text-gold-500">Revenue Growth</span>
-          </div>
-          <h1 className="font-display text-[28px] md:text-[38px] lg:text-[42px] font-extrabold text-white leading-[1.15] tracking-[-0.025em] max-w-[640px] mb-5">
-            Lane Optimization, Rate Renegotiation & Direct Shipper Acquisition
-          </h1>
-          <p className="font-display text-[15px] md:text-[16px] font-normal text-white/50 leading-[1.75] max-w-[520px] mb-8">
-            We renegotiate your existing lane rates using current market intelligence, then build direct shipper relationships that reduce broker dependency and improve per-mile revenue.
+      <PageHero
+        title="Better Rates on Your Lanes, and More Freight Without a Broker"
+        intro="Two ways we grow revenue on the trucks you already run: renegotiating the rates on your current lanes, and building direct shipper contracts that keep the broker's margin in your business."
+      >
+        <Link href="/book-call" className="btn btn-primary">Book a Lane Review</Link>
+      </PageHero>
+
+      {/* Lane renegotiation */}
+      <section className="py-20 md:py-28">
+        <div className="wrap">
+          <h2 className="max-w-[20ch] text-[36px] md:text-[48px]">Lane Rate Renegotiation</h2>
+          <p className="mt-5 max-w-[62ch] text-[17px] leading-relaxed text-steel-500">
+            Rates drift. A lane priced two years ago is usually priced for a different market, and nobody on the other side is going to call you about it. Our team has spent years on the brokerage side setting these rates, so we know where the room is.
           </p>
-          <Link href="/book-call" className="btn btn-primary">Schedule a Consultation</Link>
+
+          <ol className="mt-12 grid gap-px overflow-hidden rounded-md border border-navy-900/10 bg-navy-900/10 md:grid-cols-3">
+            {LANE_STEPS.map((s) => (
+              <li key={s.title} className="bg-white p-7 md:p-8">
+                <span className="text-[14px] font-medium text-gold-600">{s.when}</span>
+                <h3 className="mt-1 text-[26px] leading-tight">{s.title}</h3>
+                <p className="mt-3 text-[16px] leading-relaxed text-steel-500">{s.body}</p>
+              </li>
+            ))}
+          </ol>
         </div>
       </section>
 
-      {/* ── BROKER COST ── */}
-      <section className="py-20 md:py-28 bg-cream-100">
-        <div className="max-w-[1100px] mx-auto px-6">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-14 lg:gap-20 items-start">
-            <div>
-              <div className="flex items-center gap-3 mb-4">
-                <div className="h-[1px] w-6 bg-gold-500" />
-                <span className="font-display text-[11px] font-semibold tracking-[0.18em] uppercase text-gold-600">The Problem</span>
-              </div>
-              <h2 className="font-display text-[24px] md:text-[28px] font-extrabold text-navy-900 leading-[1.2] tracking-[-0.02em] mb-5">
-                Broker margins are the largest variable cost most carriers don&apos;t track.
-              </h2>
-              <div className="space-y-4 font-display text-[15px] font-normal text-navy-900/55 leading-[1.75]">
-                <p>
-                  Every load that moves through a broker has a spread — the difference between the shipper&apos;s payment and your rate. That spread is typically 15–25% of gross, and it compounds across every load, every lane, every week.
-                </p>
-                <p>
-                  For a 50-truck fleet running consistent freight, the total margin transferred to brokers can exceed $500K annually. Direct shipper contracts eliminate it. Our sales team builds those relationships on your behalf.
-                </p>
-              </div>
-            </div>
-
-            <div className="bg-white border border-navy-900/[0.06] p-6 md:p-8">
-              <h3 className="font-display text-[16px] font-bold text-navy-900 mb-6">Annual Cost of Broker Dependency Per Truck</h3>
-              <div className="space-y-4">
-                {[
-                  { label: 'Broker commissions (15–25%)', amount: '$18,000–$30,000' },
-                  { label: 'Load board subscriptions', amount: '$3,600–$7,200' },
-                  { label: 'Deadhead miles', amount: '$8,000–$15,000' },
-                  { label: 'Spot rate volatility', amount: '$5,000–$12,000' },
-                ].map((item) => (
-                  <div key={item.label} className="flex items-center justify-between pb-4 border-b border-navy-900/[0.06] last:border-0 last:pb-0">
-                    <span className="font-display text-[13px] text-navy-900/55">{item.label}</span>
-                    <span className="font-display text-[13px] font-bold text-navy-900 whitespace-nowrap ml-4">{item.amount}</span>
-                  </div>
-                ))}
-              </div>
-              <div className="mt-5 bg-navy-900 p-4 flex items-center justify-between">
-                <span className="font-display text-[12px] font-medium text-white/50">Total annual cost</span>
-                <span className="font-display text-[20px] font-extrabold text-gold-400">$34K–$64K</span>
-              </div>
+      {/* The broker math */}
+      <section className="border-y border-navy-900/10 bg-white py-20 md:py-28">
+        <div className="wrap grid gap-12 lg:grid-cols-2 lg:items-center">
+          <div>
+            <h2 className="max-w-[18ch] text-[36px] md:text-[48px]">What Broker Margin Costs a 60-Truck Fleet</h2>
+            <p className="mt-5 max-w-[56ch] text-[17px] leading-relaxed text-steel-500">
+              The spread between what a shipper pays and what you receive never shows up on an invoice, so it rarely gets counted. Here is the math for a typical fleet that moves half its freight through brokers.
+            </p>
+          </div>
+          <div className="overflow-hidden rounded-md border border-navy-900/10">
+            <dl className="divide-y divide-navy-900/10 text-[16px]">
+              {[
+                ['Trucks', '60'],
+                ['Revenue per truck, per year', '$200,000'],
+                ['Total freight revenue', '$12,000,000'],
+                ['Share moving through brokers', '50%'],
+                ['Typical broker spread', '15 to 25%'],
+              ].map(([k, v]) => (
+                <div key={k} className="flex items-baseline justify-between gap-4 px-5 py-3.5 sm:px-6">
+                  <dt className="text-steel-500">{k}</dt>
+                  <dd className="num text-navy-900">{v}</dd>
+                </div>
+              ))}
+            </dl>
+            <div className="flex flex-col gap-1 bg-navy-900 px-5 py-5 text-white sm:flex-row sm:items-baseline sm:justify-between sm:px-6">
+              <span className="text-[15px] text-white/70">Margin that never reaches you</span>
+              <span className="num font-display text-[30px] text-gold-400">$900,000 to $1.5M a year</span>
             </div>
           </div>
         </div>
       </section>
 
-      {/* ── HOW IT WORKS ── */}
-      <section className="py-20 md:py-28 bg-navy-900">
-        <div className="max-w-[1100px] mx-auto px-6">
-          <div className="flex items-center gap-3 mb-4">
-            <div className="h-[1px] w-6 bg-gold-500" />
-            <span className="font-display text-[11px] font-semibold tracking-[0.18em] uppercase text-gold-500">Process</span>
-          </div>
-          <h2 className="font-display text-[24px] md:text-[28px] font-extrabold text-white leading-[1.2] tracking-[-0.02em] mb-12 max-w-[460px]">
-            We handle the sales function. You run the freight.
-          </h2>
+      {/* Direct shipper contracts */}
+      <section id="shippers" className="py-20 md:py-28">
+        <div className="wrap">
+          <h2 className="max-w-[20ch] text-[36px] md:text-[48px]">Direct Shipper Contracts</h2>
+          <p className="mt-5 max-w-[62ch] text-[17px] leading-relaxed text-steel-500">
+            We act as your sales team. You keep running freight while we build contract relationships on the lanes you already serve.
+          </p>
+          <ol className="relative mt-14 grid gap-10 md:grid-cols-3 md:gap-8">
+            <span aria-hidden="true" className="absolute left-[7px] top-2 h-[calc(100%-1rem)] w-px bg-gold-500/40 md:left-0 md:top-[7px] md:h-px md:w-full" />
+            {SHIPPER_STEPS.map((s) => (
+              <li key={s.title} className="relative pl-9 md:pl-0 md:pt-10">
+                <span aria-hidden="true" className="absolute left-0 top-1 h-[15px] w-[15px] rounded-full border-[1.5px] border-gold-500 bg-cream-100 md:top-0" />
+                <h3 className="text-[26px] leading-tight">{s.title}</h3>
+                <p className="mt-2 text-[16px] leading-relaxed text-steel-500">{s.body}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-0">
-            {[
-              { n: '01', title: 'Operation Review', body: 'We document your preferred lanes, equipment type, capacity, schedule constraints, and rate requirements. We only pursue freight that fits your operation.' },
-              { n: '02', title: 'Prospecting & Negotiation', body: 'Our sales team contacts shippers directly, negotiates contract rates, and manages the process. You approve every deal before freight moves.' },
-              { n: '03', title: 'Execution', body: 'Direct shipper contracts mean consistent freight at higher rates with planned routes. The relationship belongs to you — we built it.' },
-            ].map((step, i) => (
-              <div key={step.n} className={`p-6 md:p-8 border-t border-white/[0.06] ${i > 0 ? 'md:border-l' : ''}`}>
-                <div className="font-display text-[11px] font-semibold text-gold-500 tracking-[0.1em] uppercase mb-3">{step.n}</div>
-                <h3 className="font-display text-[15px] font-bold text-white mb-2 tracking-[-0.01em]">{step.title}</h3>
-                <p className="font-display text-[13px] font-normal text-white/40 leading-[1.7]">{step.body}</p>
+      {/* Results */}
+      <section className="pb-20 md:pb-28">
+        <div className="wrap">
+          <h2 className="text-[30px] md:text-[36px]">Typical Engagement Results</h2>
+          <dl className="mt-8 grid grid-cols-2 gap-px overflow-hidden rounded-md border border-navy-900/10 bg-navy-900/10 lg:grid-cols-4">
+            {RESULTS.map((r) => (
+              <div key={r.label} className="bg-white px-5 py-7 sm:px-7">
+                <dt className="sr-only">{r.label}</dt>
+                <dd>
+                  <span className="num block font-display text-[32px] leading-none text-gold-600 sm:text-[38px]">{r.value}</span>
+                  <span className="mt-2 block text-[14px] text-steel-500">{r.label}</span>
+                </dd>
               </div>
             ))}
-          </div>
+          </dl>
         </div>
       </section>
 
-      {/* ── RESULTS ── */}
-      <section className="py-20 md:py-28 bg-cream-100">
-        <div className="max-w-[1100px] mx-auto px-6">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-14 lg:gap-20 items-start">
-            <div>
-              <div className="flex items-center gap-3 mb-4">
-                <div className="h-[1px] w-6 bg-gold-500" />
-                <span className="font-display text-[11px] font-semibold tracking-[0.18em] uppercase text-gold-600">Outcomes</span>
-              </div>
-              <h2 className="font-display text-[24px] md:text-[28px] font-extrabold text-navy-900 leading-[1.2] tracking-[-0.02em] mb-5">
-                Direct shipper contracts improve revenue, predictability, and asset value.
-              </h2>
-              <div className="space-y-5">
-                {[
-                  { title: 'Broker Margin Elimination', body: '15–25% of every brokered load goes to the intermediary. On direct contracts, that revenue stays in your operation.' },
-                  { title: 'Freight Consistency', body: 'Contract rates and regular loads allow planning of schedules, routes, and driver assignments weeks in advance.' },
-                  { title: 'Reduced Deadhead', body: 'Planned lanes with round-trip potential reduce empty miles and increase revenue per mile driven.' },
-                  { title: 'Business Equity', body: 'Shipper relationships are transferable assets. Load board subscriptions are not.' },
-                ].map((item) => (
-                  <div key={item.title} className="flex gap-3">
-                    <div className="w-5 h-5 bg-gold-500 flex items-center justify-center flex-shrink-0 mt-0.5">
-                      <svg className="w-3 h-3 text-navy-900" fill="none" stroke="currentColor" strokeWidth="3" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" /></svg>
-                    </div>
-                    <div>
-                      <h4 className="font-display text-[14px] font-bold text-navy-900 mb-0.5">{item.title}</h4>
-                      <p className="font-display text-[13px] font-normal text-navy-900/45 leading-[1.7]">{item.body}</p>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </div>
-
-            <div className="bg-white border border-navy-900/[0.06] p-6 md:p-8">
-              <h3 className="font-display text-[16px] font-bold text-navy-900 mb-6">Typical Engagement Results</h3>
-              <div className="space-y-5">
-                {[
-                  { label: 'Revenue Increase', value: '18–25%', width: '22%' },
-                  { label: 'New Dedicated Lanes (90 Days)', value: '3–5', width: '40%' },
-                  { label: 'Broker Dependency Reduction', value: '50–70%', width: '60%' },
-                  { label: 'Deadhead Reduction', value: '30–40%', width: '35%' },
-                ].map((m) => (
-                  <div key={m.label}>
-                    <div className="flex justify-between mb-2">
-                      <span className="font-display text-[12px] text-navy-900/45">{m.label}</span>
-                      <span className="font-display text-[13px] font-bold text-navy-900">{m.value}</span>
-                    </div>
-                    <div className="h-1.5 bg-navy-900/[0.06] overflow-hidden">
-                      <div className="h-full bg-gold-500" style={{ width: m.width }} />
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* ── CTA ── */}
-      <section className="py-20 md:py-28 bg-navy-900">
-        <div className="max-w-[600px] mx-auto px-6 text-center">
-          <h2 className="font-display text-[24px] md:text-[28px] font-extrabold text-white leading-[1.2] tracking-[-0.02em] mb-4">
-            Request a lane review.
-          </h2>
-          <p className="font-display text-[15px] font-normal text-white/45 leading-[1.75] mb-8">
-            We review your current lanes, broker relationships, and rate structure — then document where direct contracts would change the numbers.
-          </p>
-          <Link href="/book-call" className="btn btn-primary">Schedule a Call</Link>
-        </div>
-      </section>
+      <CtaBand title="Send Us Your Lane Sheet" body="Bring your current lanes to a 30-minute call. We show you which ones are underpriced and what direct contracts could replace." />
     </>
   )
 }

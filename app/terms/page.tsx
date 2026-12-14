@@ -6,29 +6,23 @@ export default function TermsOfService() {
   return (
     <>
       {/* Hero */}
-      <section className="relative pt-[160px] pb-[72px] bg-gradient-to-br from-navy-900 to-navy-700 overflow-hidden">
-        <div className="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=2000&q=80')] bg-cover bg-center opacity-[0.08]" />
-        <div className="relative z-[2] max-w-[800px] mx-auto px-6 text-center">
-          <span className="section-label">Legal</span>
-          <h1 className="font-display text-[clamp(2rem,4vw,2.75rem)] text-white font-bold leading-[1.3] tracking-[-0.02em] mb-4">
-            Terms of Service
-          </h1>
-          <p className="text-[16px] text-white/60">
-            Last Updated: February 10, 2026
-          </p>
+      <section className="bg-navy-900 text-white">
+        <div className="wrap max-w-[860px] py-14 md:py-20">
+          <h1 className="text-[40px] text-white md:text-[52px]">Terms of Service</h1>
+          <p className="mt-3 text-[15px] text-white/55">Last Updated: February 10, 2026</p>
         </div>
       </section>
 
       {/* Content */}
-      <section className="py-[80px] bg-cream-100">
-        <div className="max-w-[800px] mx-auto px-6">
-          <div className="bg-white rounded shadow-md p-8 sm:p-12 space-y-10 text-[15px] text-gray-700 leading-[1.85]">
+      <section className="py-14 md:py-20">
+        <div className="wrap max-w-[860px]">
+          <div className="rounded-md border border-navy-900/10 bg-white px-5 py-8 sm:px-10 sm:py-12 space-y-10 text-[16px] text-steel-500 leading-[1.8]">
 
             {/* 1. Agreement to Terms */}
             <div>
-              <h2 className="font-display text-[1.25rem] text-navy-900 font-bold leading-[1.3] tracking-[-0.02em] mb-4">1. Agreement to Terms</h2>
+              <h2 className="text-[26px] mb-4">1. Agreement to Terms</h2>
               <p className="mb-3">
-                These Terms of Service (&quot;Terms&quot;) constitute a legally binding agreement between you (&quot;Client,&quot; &quot;you,&quot; or &quot;your&quot;) and The GTC Group (&quot;Company,&quot; &quot;we,&quot; &quot;us,&quot; or &quot;our&quot;), governing your access to and use of the website located at <a href="https://www.globaltransportconsultinggroup.com" className="text-gold-500 hover:text-navy-900 transition-colors underline">www.globaltransportconsultinggroup.com</a> (the &quot;Site&quot;) and any consulting, advisory, or related services provided by The GTC Group (the &quot;Services&quot;).
+                These Terms of Service (&quot;Terms&quot;) constitute a legally binding agreement between you (&quot;Client,&quot; &quot;you,&quot; or &quot;your&quot;) and The GTC Group (&quot;Company,&quot; &quot;we,&quot; &quot;us,&quot; or &quot;our&quot;), governing your access to and use of the website located at <a href="https://www.globaltransportconsultinggroup.com" className="link">www.globaltransportconsultinggroup.com</a> (the &quot;Site&quot;) and any consulting, advisory, or related services provided by The GTC Group (the &quot;Services&quot;).
               </p>
               <p>
                 By accessing or using the Site or engaging our Services, you acknowledge that you have read, understood, and agree to be bound by these Terms. If you do not agree to these Terms, you must not access the Site or use our Services. If you are entering into these Terms on behalf of a business or other legal entity, you represent that you have the authority to bind such entity to these Terms.
@@ -37,7 +31,7 @@ export default function TermsOfService() {
 
             {/* 2. Description of Services */}
             <div>
-              <h2 className="font-display text-[1.25rem] text-navy-900 font-bold leading-[1.3] tracking-[-0.02em] mb-4">2. Description of Services</h2>
+              <h2 className="text-[26px] mb-4">2. Description of Services</h2>
               <p className="mb-3">
                 The GTC Group provides logistics advisory and consulting services to U.S.-based carriers, including but not limited to: cost reduction consulting (insurance procurement, fuel purchasing programs, maintenance network access, driver services), revenue growth services (sales representation, lane acquisition, rate renegotiation, direct shipper connections), and brand and marketing services (website design, digital presence management, online reputation management).
               </p>
@@ -48,7 +42,7 @@ export default function TermsOfService() {
 
             {/* 3. Eligibility */}
             <div>
-              <h2 className="font-display text-[1.25rem] text-navy-900 font-bold leading-[1.3] tracking-[-0.02em] mb-4">3. Eligibility</h2>
+              <h2 className="text-[26px] mb-4">3. Eligibility</h2>
               <p>
                 The Site and Services are intended for use by businesses and individuals who are at least 18 years of age and who operate or are authorized to act on behalf of a carrier, fleet, or transportation business operating within the United States. By using the Site or Services, you represent and warrant that you meet these eligibility requirements.
               </p>
@@ -56,7 +50,7 @@ export default function TermsOfService() {
 
             {/* 4. Client Obligations */}
             <div>
-              <h2 className="font-display text-[1.25rem] text-navy-900 font-bold leading-[1.3] tracking-[-0.02em] mb-4">4. Client Obligations</h2>
+              <h2 className="text-[26px] mb-4">4. Client Obligations</h2>
               <p className="mb-3">
                 When engaging our Services, you agree to provide accurate, complete, and current information about your business, including but not limited to fleet size, operating authority, current contracts, insurance policies, and financial information as reasonably required for us to perform the Services.
               </p>
@@ -67,7 +61,7 @@ export default function TermsOfService() {
 
             {/* 5. Fees and Payment */}
             <div>
-              <h2 className="font-display text-[1.25rem] text-navy-900 font-bold leading-[1.3] tracking-[-0.02em] mb-4">5. Fees and Payment</h2>
+              <h2 className="text-[26px] mb-4">5. Fees and Payment</h2>
               <p className="mb-3">
                 Fees for the Services will be set forth in your individual service agreement with The GTC Group. Our initial assessment and discovery call are provided at no charge. Paid services commence as outlined in your service agreement, typically beginning in the second week of engagement.
               </p>
@@ -81,7 +75,7 @@ export default function TermsOfService() {
 
             {/* 6. Confidentiality */}
             <div>
-              <h2 className="font-display text-[1.25rem] text-navy-900 font-bold leading-[1.3] tracking-[-0.02em] mb-4">6. Confidentiality</h2>
+              <h2 className="text-[26px] mb-4">6. Confidentiality</h2>
               <p className="mb-3">
                 In the course of providing Services, both parties may share proprietary or confidential information (&quot;Confidential Information&quot;). Confidential Information includes, without limitation, business plans, financial data, customer lists, carrier contracts, rate agreements, pricing information, marketing strategies, and any information designated as confidential.
               </p>
@@ -92,9 +86,9 @@ export default function TermsOfService() {
 
             {/* 7. Intellectual Property */}
             <div>
-              <h2 className="font-display text-[1.25rem] text-navy-900 font-bold leading-[1.3] tracking-[-0.02em] mb-4">7. Intellectual Property</h2>
+              <h2 className="text-[26px] mb-4">7. Intellectual Property</h2>
               <p className="mb-3">
-                All content on the Site—including text, graphics, logos, images, and software—is the property of The GTC Group or its licensors and is protected by applicable intellectual property laws. You may not reproduce, distribute, modify, or create derivative works from any content on the Site without our prior written consent.
+                All content on the Site, including text, graphics, logos, images, and software, is the property of The GTC Group or its licensors and is protected by applicable intellectual property laws. You may not reproduce, distribute, modify, or create derivative works from any content on the Site without our prior written consent.
               </p>
               <p>
                 Any materials, reports, analyses, or deliverables created by The GTC Group specifically for you as part of a paid engagement shall be owned as set forth in your service agreement. Unless otherwise agreed in writing, The GTC Group retains ownership of its pre-existing methodologies, tools, templates, frameworks, and general know-how, even when applied to your specific engagement.
@@ -103,7 +97,7 @@ export default function TermsOfService() {
 
             {/* 8. Disclaimer of Warranties */}
             <div>
-              <h2 className="font-display text-[1.25rem] text-navy-900 font-bold leading-[1.3] tracking-[-0.02em] mb-4">8. Disclaimer of Warranties</h2>
+              <h2 className="text-[26px] mb-4">8. Disclaimer of Warranties</h2>
               <p className="mb-3">
                 THE SITE AND ITS CONTENT ARE PROVIDED ON AN &quot;AS IS&quot; AND &quot;AS AVAILABLE&quot; BASIS. THE GTC GROUP MAKES NO WARRANTIES, EXPRESS OR IMPLIED, REGARDING THE SITE, INCLUDING BUT NOT LIMITED TO IMPLIED WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, AND NON-INFRINGEMENT.
               </p>
@@ -114,7 +108,7 @@ export default function TermsOfService() {
 
             {/* 9. Limitation of Liability */}
             <div>
-              <h2 className="font-display text-[1.25rem] text-navy-900 font-bold leading-[1.3] tracking-[-0.02em] mb-4">9. Limitation of Liability</h2>
+              <h2 className="text-[26px] mb-4">9. Limitation of Liability</h2>
               <p className="mb-3">
                 TO THE FULLEST EXTENT PERMITTED BY APPLICABLE LAW, THE GTC GROUP SHALL NOT BE LIABLE FOR ANY INDIRECT, INCIDENTAL, SPECIAL, CONSEQUENTIAL, OR PUNITIVE DAMAGES, INCLUDING WITHOUT LIMITATION LOST PROFITS, LOST REVENUE, LOST DATA, OR BUSINESS INTERRUPTION, ARISING OUT OF OR RELATED TO YOUR USE OF THE SITE OR SERVICES, REGARDLESS OF THE THEORY OF LIABILITY.
               </p>
@@ -125,7 +119,7 @@ export default function TermsOfService() {
 
             {/* 10. Indemnification */}
             <div>
-              <h2 className="font-display text-[1.25rem] text-navy-900 font-bold leading-[1.3] tracking-[-0.02em] mb-4">10. Indemnification</h2>
+              <h2 className="text-[26px] mb-4">10. Indemnification</h2>
               <p>
                 You agree to indemnify, defend, and hold harmless The GTC Group, its officers, directors, employees, agents, and affiliates from and against any claims, liabilities, damages, losses, costs, and expenses (including reasonable attorneys&apos; fees) arising out of or in any way connected with: (a) your breach of these Terms; (b) your use of the Site or Services; (c) any inaccurate or incomplete information you provide to us; or (d) your violation of any applicable law, regulation, or third-party right.
               </p>
@@ -133,7 +127,7 @@ export default function TermsOfService() {
 
             {/* 11. Termination */}
             <div>
-              <h2 className="font-display text-[1.25rem] text-navy-900 font-bold leading-[1.3] tracking-[-0.02em] mb-4">11. Termination</h2>
+              <h2 className="text-[26px] mb-4">11. Termination</h2>
               <p className="mb-3">
                 Either party may terminate the consulting relationship as set forth in the applicable service agreement. The GTC Group reserves the right to suspend or terminate your access to the Site at any time, with or without cause, and with or without notice.
               </p>
@@ -144,7 +138,7 @@ export default function TermsOfService() {
 
             {/* 12. Non-Solicitation */}
             <div>
-              <h2 className="font-display text-[1.25rem] text-navy-900 font-bold leading-[1.3] tracking-[-0.02em] mb-4">12. Non-Solicitation</h2>
+              <h2 className="text-[26px] mb-4">12. Non-Solicitation</h2>
               <p>
                 During the term of any engagement and for a period of twelve (12) months following its termination, you agree not to directly or indirectly solicit, recruit, or hire any employee, contractor, or agent of The GTC Group, or encourage any such person to terminate their relationship with The GTC Group.
               </p>
@@ -152,7 +146,7 @@ export default function TermsOfService() {
 
             {/* 13. Governing Law & Dispute Resolution */}
             <div>
-              <h2 className="font-display text-[1.25rem] text-navy-900 font-bold leading-[1.3] tracking-[-0.02em] mb-4">13. Governing Law &amp; Dispute Resolution</h2>
+              <h2 className="text-[26px] mb-4">13. Governing Law &amp; Dispute Resolution</h2>
               <p className="mb-3">
                 These Terms shall be governed by and construed in accordance with the laws of the State of Georgia, without regard to its conflict of laws principles.
               </p>
@@ -163,7 +157,7 @@ export default function TermsOfService() {
 
             {/* 14. Third-Party Links */}
             <div>
-              <h2 className="font-display text-[1.25rem] text-navy-900 font-bold leading-[1.3] tracking-[-0.02em] mb-4">14. Third-Party Links</h2>
+              <h2 className="text-[26px] mb-4">14. Third-Party Links</h2>
               <p>
                 The Site may contain links to third-party websites or resources. These links are provided for your convenience only. The GTC Group does not endorse, control, or assume any responsibility for the content, privacy policies, or practices of any third-party sites. Your use of any third-party website is at your own risk and subject to the terms and conditions of that website.
               </p>
@@ -171,7 +165,7 @@ export default function TermsOfService() {
 
             {/* 15. Modifications */}
             <div>
-              <h2 className="font-display text-[1.25rem] text-navy-900 font-bold leading-[1.3] tracking-[-0.02em] mb-4">15. Modifications to These Terms</h2>
+              <h2 className="text-[26px] mb-4">15. Modifications to These Terms</h2>
               <p>
                 The GTC Group reserves the right to modify these Terms at any time. Changes will be effective upon posting the revised Terms on the Site with an updated &quot;Last Updated&quot; date. Your continued use of the Site or Services after any changes constitutes your acceptance of the revised Terms. We encourage you to review these Terms periodically.
               </p>
@@ -179,7 +173,7 @@ export default function TermsOfService() {
 
             {/* 16. Severability */}
             <div>
-              <h2 className="font-display text-[1.25rem] text-navy-900 font-bold leading-[1.3] tracking-[-0.02em] mb-4">16. Severability</h2>
+              <h2 className="text-[26px] mb-4">16. Severability</h2>
               <p>
                 If any provision of these Terms is held to be invalid, illegal, or unenforceable, the remaining provisions shall continue in full force and effect. The invalid provision shall be modified to the minimum extent necessary to make it valid and enforceable while preserving the parties&apos; original intent.
               </p>
@@ -187,7 +181,7 @@ export default function TermsOfService() {
 
             {/* 17. Entire Agreement */}
             <div>
-              <h2 className="font-display text-[1.25rem] text-navy-900 font-bold leading-[1.3] tracking-[-0.02em] mb-4">17. Entire Agreement</h2>
+              <h2 className="text-[26px] mb-4">17. Entire Agreement</h2>
               <p>
                 These Terms, together with any applicable service agreement and our Privacy Policy, constitute the entire agreement between you and The GTC Group regarding your use of the Site and Services, and supersede all prior or contemporaneous agreements, communications, and proposals, whether oral or written, relating to the subject matter herein.
               </p>
@@ -195,15 +189,15 @@ export default function TermsOfService() {
 
             {/* 18. Contact Information */}
             <div>
-              <h2 className="font-display text-[1.25rem] text-navy-900 font-bold leading-[1.3] tracking-[-0.02em] mb-4">18. Contact Information</h2>
+              <h2 className="text-[26px] mb-4">18. Contact Information</h2>
               <p>
                 If you have questions about these Terms of Service, please contact us at:
               </p>
               <div className="mt-4 p-5 bg-cream-100 rounded border border-gray-200">
                 <p className="font-semibold text-navy-900 mb-1">The GTC Group</p>
-                <p>Email: <a href="mailto:jbrewer@gtcadvisers.com" className="text-gold-500 hover:text-navy-900 transition-colors underline">jbrewer@gtcadvisers.com</a></p>
-                <p>Phone: <a href="tel:7705332544" className="text-gold-500 hover:text-navy-900 transition-colors underline">(770) 533-2544</a></p>
-                <p>Website: <a href="https://www.globaltransportconsultinggroup.com" className="text-gold-500 hover:text-navy-900 transition-colors underline">www.globaltransportconsultinggroup.com</a></p>
+                <p>Email: <a href="mailto:jbrewer@gtcadvisers.com" className="link">jbrewer@gtcadvisers.com</a></p>
+                <p>Phone: <a href="tel:7705332544" className="link">(770) 533-2544</a></p>
+                <p>Website: <a href="https://www.globaltransportconsultinggroup.com" className="link">www.globaltransportconsultinggroup.com</a></p>
               </div>
             </div>
 

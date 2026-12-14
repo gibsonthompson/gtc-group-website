@@ -1,20 +1,20 @@
 /* generated-post.css — Styles for blog-farm generated content within GTC layout */
-/* Matches GTC design system: Libre Baskerville + Inter, Navy-900/Gold-500/Cream-100 */
+/* Matches GTC design system: EB Garamond headings, Jost body, navy and brass from the logo */
 
 .generated-article .article-content {
-  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-  font-size: 15.5px;
+  font-family: var(--font-jost), system-ui, sans-serif;
+  font-size: 17px;
   line-height: 1.9;
-  color: #374151;
+  color: #33415A;
 }
 
 /* Headings */
 .generated-article .article-content h2,
 .generated-article .article-content div > h2 {
-  font-family: 'Libre Baskerville', Georgia, serif;
+  font-family: var(--font-garamond), Georgia, serif;
   font-size: 1.4rem;
-  font-weight: 700;
-  color: #0f172a; /* navy-900 */
+  font-weight: 500;
+  color: #0B1628; /* navy-900 */
   margin: 2.5rem 0 1rem;
   line-height: 1.3;
   letter-spacing: -0.02em;
@@ -22,10 +22,10 @@
 
 .generated-article .article-content h3,
 .generated-article .article-content div > h3 {
-  font-family: 'Libre Baskerville', Georgia, serif;
+  font-family: var(--font-garamond), Georgia, serif;
   font-size: 1.15rem;
-  font-weight: 700;
-  color: #0f172a;
+  font-weight: 500;
+  color: #0B1628;
   margin: 2rem 0 0.75rem;
   line-height: 1.35;
 }
@@ -38,7 +38,7 @@
 
 /* Links */
 .generated-article .article-content a {
-  color: #0f172a;
+  color: #0B1628;
   text-decoration: underline;
   text-decoration-color: #c9a227; /* gold-500 */
   text-underline-offset: 3px;
@@ -69,10 +69,10 @@
 
 .generated-article .article-content .quick-answer-box h3,
 .generated-article .article-content .quick-answer-box h4 {
-  font-family: 'Libre Baskerville', Georgia, serif;
+  font-family: var(--font-garamond), Georgia, serif;
   font-size: 1.05rem;
-  font-weight: 700;
-  color: #0f172a;
+  font-weight: 500;
+  color: #0B1628;
   margin: 0 0 0.75rem;
 }
 
@@ -106,7 +106,7 @@
 }
 
 .generated-article .article-content thead {
-  background: #0f172a; /* navy-900 */
+  background: #0B1628; /* navy-900 */
   color: #ffffff;
 }
 
@@ -151,13 +151,13 @@
 }
 
 .generated-article .article-content .callout strong {
-  color: #0f172a;
+  color: #0B1628;
 }
 
 /* Stat highlight */
 .generated-article .article-content .stat-highlight,
 .generated-article .article-content div > .stat-highlight {
-  background: #0f172a;
+  background: #0B1628;
   color: #ffffff;
   border-radius: 0.5rem;
   padding: 1.5rem;
@@ -166,9 +166,9 @@
 }
 
 .generated-article .article-content .stat-highlight .stat-number {
-  font-family: 'Libre Baskerville', Georgia, serif;
+  font-family: var(--font-garamond), Georgia, serif;
   font-size: 2rem;
-  font-weight: 700;
+  font-weight: 500;
   color: #c9a227;
   display: block;
   margin-bottom: 0.25rem;
@@ -199,7 +199,7 @@
 
 .generated-article .article-content .faq-question {
   font-weight: 700;
-  color: #0f172a;
+  color: #0B1628;
   font-size: 1rem;
   margin-bottom: 0.5rem;
   display: block;
@@ -219,7 +219,7 @@
 /* CTA box within article */
 .generated-article .article-content .cta-box,
 .generated-article .article-content div > .cta-box {
-  background: linear-gradient(135deg, #0f172a, #1e293b);
+  background: linear-gradient(135deg, #0B1628, #1e293b);
   border-radius: 0.5rem;
   padding: 2rem;
   margin: 2rem 0;
@@ -242,7 +242,7 @@
 .generated-article .article-content .cta-box a {
   display: inline-block;
   background: #c9a227;
-  color: #0f172a;
+  color: #0B1628;
   font-weight: 700;
   padding: 0.75rem 1.5rem;
   border-radius: 0.25rem;
@@ -252,7 +252,7 @@
 
 .generated-article .article-content .cta-box a:hover {
   background: #d4ad2e;
-  color: #0f172a;
+  color: #0B1628;
 }
 
 /* Lists */
@@ -297,7 +297,7 @@
   padding: 0.15rem 0.4rem;
   border-radius: 0.25rem;
   font-size: 0.85em;
-  color: #0f172a;
+  color: #0B1628;
 }
 
 /* Responsive */

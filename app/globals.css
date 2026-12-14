@@ -4,138 +4,102 @@
 
 @layer base {
   html {
-    zoom: 1.1;
     scroll-behavior: smooth;
     -webkit-text-size-adjust: 100%;
+    scroll-padding-top: 88px;
   }
-  
+
   body {
-    @apply font-body text-gray-800 antialiased;
-    font-size: 16px;
-    line-height: 1.7;
-    -webkit-font-smoothing: antialiased;
-    -moz-osx-font-smoothing: grayscale;
+    @apply font-body bg-cream-100 text-navy-900 antialiased;
+    font-size: 17px;
+    line-height: 1.65;
+    font-weight: 400;
     overflow-x: hidden;
   }
 
-  h1, h2, h3, h4, h5, h6 {
-    @apply font-display font-bold text-navy-900 tracking-[-0.02em];
+  h1, h2, h3, h4 {
+    @apply font-display text-navy-900;
+    font-weight: 500;
+    letter-spacing: -0.01em;
     line-height: 1.1;
+    text-wrap: balance;
   }
 
-  input, select, textarea {
+  p, li {
+    text-wrap: pretty;
+  }
+
+  /* Figures line up like a rate sheet */
+  .num {
+    font-variant-numeric: tabular-nums lining-nums;
+  }
+
+  input, textarea, button {
+    font: inherit;
+  }
+
+  /* Prevent iOS zoom on form inputs */
+  input, textarea {
     font-size: 16px;
+  }
+
+  :focus-visible {
+    outline: 2px solid theme('colors.gold.500');
+    outline-offset: 3px;
+  }
+
+  ::selection {
+    background: theme('colors.gold.300');
+    color: theme('colors.navy.900');
   }
 }
 
 @layer components {
+  .wrap {
+    @apply w-full max-w-page mx-auto px-5 sm:px-8;
+  }
+
   .btn {
-    @apply inline-flex items-center justify-center gap-2 font-display font-bold text-[14px] tracking-[0.04em] uppercase transition-all duration-200 cursor-pointer border-none;
+    @apply inline-flex items-center justify-center gap-2 rounded-[3px] font-body font-medium transition-colors duration-150 cursor-pointer select-none;
+    font-size: 15px;
+    letter-spacing: 0.01em;
+    min-height: 50px;
+    padding: 0 26px;
     -webkit-tap-highlight-color: transparent;
     touch-action: manipulation;
-    padding: 16px 36px;
   }
-  
+
   .btn-primary {
     @apply bg-gold-500 text-navy-950 hover:bg-gold-400;
   }
-  
+
   .btn-secondary {
-    @apply bg-transparent text-white border-2 border-white/20 hover:border-gold-500/50 hover:text-gold-400;
-    padding: 14px 36px;
+    @apply text-white border border-white/25 hover:border-gold-400 hover:text-gold-300;
   }
 
   .btn-outline {
-    @apply bg-transparent text-navy-900 border-2 border-navy-900/20 hover:border-navy-900 hover:bg-navy-900 hover:text-white;
-    padding: 14px 36px;
+    @apply text-navy-900 border border-navy-900/25 hover:border-navy-900 hover:bg-navy-900 hover:text-white;
   }
 
-  .section-eyebrow {
-    @apply inline-flex items-center gap-4;
+  .field {
+    @apply w-full rounded-[3px] border border-navy-900/15 bg-white px-4 text-navy-900 outline-none transition-colors placeholder:text-steel-400 focus:border-gold-500;
+    min-height: 50px;
   }
 
-  .section-eyebrow::before {
-    content: '';
-    @apply block h-[1px] w-8 bg-gold-500;
+  .field-label {
+    @apply block text-[14px] font-medium text-navy-900 mb-1.5;
   }
 
-  .section-eyebrow span {
-    @apply font-display text-[11px] font-semibold tracking-[0.2em] uppercase;
-  }
-}
-
-/* Animation keyframes */
-@keyframes fadeUp {
-  from {
-    opacity: 0;
-    transform: translateY(24px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
+  .link {
+    @apply text-gold-600 underline decoration-gold-500/40 underline-offset-4 hover:decoration-gold-600;
   }
 }
 
-@keyframes lineGrow {
-  from { transform: scaleX(0); }
-  to { transform: scaleX(1); }
-}
-
-/* Scroll reveal */
-.reveal {
-  opacity: 0;
-  transform: translateY(24px);
-  transition: opacity 0.8s ease, transform 0.8s ease;
-}
-
-.reveal.is-visible {
-  opacity: 1;
-  transform: translateY(0);
-}
-
-/* Reduce motion */
 @media (prefers-reduced-motion: reduce) {
-  .reveal {
-    opacity: 1;
-    transform: none;
-    transition: none;
-  }
-  [class*="animate-fade"] {
-    animation: none !important;
-    opacity: 1 !important;
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-delay: 0ms !important;
+    transition-duration: 0.001ms !important;
   }
 }
-
-/* React Day Picker overrides */
-.rdp {
-  --rdp-cell-size: 36px;
-  --rdp-accent-color: #C9A227;
-  --rdp-background-color: rgba(201, 162, 39, 0.08);
-  margin: 0;
-}
-
-@media (min-width: 768px) {
-  .rdp { --rdp-cell-size: 40px; }
-}
-
-.rdp-day_selected:not([disabled]) {
-  background-color: #C9A227;
-  color: #0A1628;
-  font-weight: 700;
-}
-
-.rdp-day_selected:hover:not([disabled]) {
-  background-color: #D4B44A;
-}
-
-.rdp-button:hover:not([disabled]):not(.rdp-day_selected) {
-  background-color: var(--rdp-background-color);
-}
-
-.rdp-day_today:not(.rdp-day_selected) {
-  font-weight: 700;
-  color: #C9A227;
-}
-
-.rdp-months { max-width: 100%; }
-.rdp-table { max-width: 100%; }

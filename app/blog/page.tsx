@@ -1,74 +1,59 @@
-import { createClient } from '@supabase/supabase-js'
-import BlogIndexPage from './client-page'
+import Link from 'next/link'
+import PageHero from '@/components/PageHero'
+import CtaBand from '@/components/CtaBand'
+import { getPublishedPosts } from '@/lib/blog'
 
 export const revalidate = 3600
 
 export const metadata = {
-  title: 'Insights for Carriers | The GTC Group',
-  description: 'Cost breakdowns, rate strategies, and operational insights for carrier operations. No fluff — just numbers and strategies that work.',
+  title: 'Insights | The GTC Group',
+  description: 'Lane pricing, fleet operating costs and the freight market, written for owners and operators of established trucking fleets.',
   alternates: { canonical: '/blog' },
 }
 
-async function getGeneratedPosts() {
-  const supabaseUrl = process.env.BLOG_SUPABASE_URL || process.env.NEXT_PUBLIC_SUPABASE_URL
-  const supabaseKey = process.env.BLOG_SUPABASE_SERVICE_KEY || process.env.SUPABASE_SERVICE_ROLE_KEY
+export default async function BlogIndexPage() {
+  const posts = await getPublishedPosts()
 
-  if (!supabaseUrl || !supabaseKey) return []
+  return (
+    <>
+      <PageHero
+        title="Insights"
+        intro="Lane pricing, fleet operating costs and the freight market, written for the people running established fleets."
+      />
 
-  try {
-    const supabase = createClient(supabaseUrl, supabaseKey)
+      <section className="py-20 md:py-28">
+        <div className="wrap">
+          {posts.length === 0 ? (
+            <div className="rounded-md border border-navy-900/10 bg-white p-8 md:p-12">
+              <h2 className="max-w-[22ch] text-[32px] md:text-[40px]">New Articles Are Being Written Now</h2>
+              <p className="mt-4 max-w-[58ch] text-[17px] leading-relaxed text-steel-500">
+                In the meantime, the fastest way to see what we&apos;d find in your operation is a 30-minute call with your lane sheet in hand.
+              </p>
+              <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+                <Link href="/book-call" className="btn btn-primary">Book a Consultation</Link>
+                <Link href="/#services" className="btn btn-outline">See Our Services</Link>
+              </div>
+            </div>
+          ) : (
+            <ul className="grid gap-px overflow-hidden rounded-md border border-navy-900/10 bg-navy-900/10 md:grid-cols-2">
+              {posts.map((p, i) => (
+                <li key={p.slug} className={`bg-white ${posts.length % 2 === 1 && i === posts.length - 1 ? 'md:col-span-2' : ''}`}>
+                  <Link href={`/blog/${p.slug}`} className="group flex h-full flex-col p-7 transition-colors hover:bg-cream-50 md:p-9">
+                    <span className="text-[14px] text-gold-600">{p.category}</span>
+                    <h2 className="mt-2 text-[28px] leading-tight group-hover:text-gold-600">{p.title}</h2>
+                    {p.excerpt && <p className="mt-3 text-[16px] leading-relaxed text-steel-500">{p.excerpt}</p>}
+                    <span className="mt-auto pt-6 text-[14px] text-steel-400">
+                      {p.date}, {p.readTime}
+                    </span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          )}
+        </div>
+      </section>
 
-    const { data: biz } = await supabase
-      .from('blog_businesses').select('id').eq('slug', 'gtc-group').single()
-    if (!biz) return []
-
-    const { data: posts } = await supabase
-      .from('blog_generated_posts')
-      .select('slug, title, meta_description, category, publish_date, read_time, word_count')
-      .eq('business_id', biz.id)
-      .eq('status', 'published')
-      .order('publish_date', { ascending: false })
-
-    return (posts || []).map((p: { slug: string; title: string; meta_description: string | null; category: string | null; publish_date: string | null; read_time: string | null; word_count: number | null }) => ({
-      slug: p.slug,
-      title: p.title,
-      excerpt: p.meta_description || '',
-      category: mapCategory(p.category),
-      date: p.publish_date
-        ? new Date(p.publish_date).toLocaleDateString('en-US', { year: 'numeric', month: 'long' })
-        : 'April 2026',
-      readTime: p.read_time || `${Math.ceil((p.word_count || 2000) / 200)} min read`,
-      image: getCategoryImage(p.category),
-      generated: true,
-    }))
-  } catch {
-    return []
-  }
-}
-
-function mapCategory(cat: string | null): string {
-  const map: Record<string, string> = {
-    'cost-reduction': 'Cost Reduction',
-    'revenue-growth': 'Revenue Growth',
-    'brand-marketing': 'Brand & Marketing',
-    'industry-analysis': 'Industry Analysis',
-    'strategy': 'Strategy',
-    'guide': 'Guide',
-  }
-  return map[cat || ''] || cat || 'Guide'
-}
-
-function getCategoryImage(cat: string | null): string {
-  const images: Record<string, string> = {
-    'cost-reduction': 'https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=800&q=80',
-    'revenue-growth': 'https://images.unsplash.com/photo-1553413077-190dd305871c?auto=format&fit=crop&w=800&q=80',
-    'brand-marketing': 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=800&q=80',
-    'industry-analysis': 'https://images.unsplash.com/photo-1519003722824-194d4455a60c?auto=format&fit=crop&w=800&q=80',
-  }
-  return images[cat || ''] || images['cost-reduction']
-}
-
-export default async function Page() {
-  const generatedPosts = await getGeneratedPosts()
-  return <BlogIndexPage generatedPosts={generatedPosts} />
+      <CtaBand />
+    </>
+  )
 }
