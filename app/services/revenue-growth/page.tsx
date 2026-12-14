@@ -1,12 +1,38 @@
 import Link from 'next/link'
 import PageHero from '@/components/PageHero'
 import CtaBand from '@/components/CtaBand'
+import FaqSection from '@/components/FaqSection'
+import JsonLd from '@/components/JsonLd'
+import { breadcrumbSchema, faqSchema, serviceSchema, type Faq } from '@/lib/site'
 
 export const metadata = {
-  title: 'Lane Rate Renegotiation and Direct Shipper Contracts | The GTC Group',
+  title: 'Freight Rate Negotiation and Direct Shipper Contracts for Carriers | The GTC Group',
   description:
-    'We renegotiate your existing lane rates with brokers and shippers, then build direct shipper contracts so less of your freight runs through brokers.',
+    'The GTC Group renegotiates trucking lane rates with brokers and shippers and wins direct shipper contracts for fleets of 50+ trucks. Typical result: 15 to 25% more revenue on renegotiated lanes.',
+  alternates: { canonical: '/services/revenue-growth' },
 }
+
+const DESCRIPTION =
+  'Freight lane rate renegotiation with brokers and shippers, and direct shipper contract acquisition, for trucking fleets running U.S. and international routes.'
+
+const FAQS: Faq[] = [
+  {
+    q: 'How much can renegotiating lane rates add?',
+    a: 'Renegotiated lanes typically pay 15 to 25% more. Most fleets have lanes priced for a market that has since moved, and nobody on the other side calls to raise them.',
+  },
+  {
+    q: 'Will renegotiating rates cost me loads or relationships?',
+    a: 'No new rate goes in without your approval, and we negotiate using market data the broker or shipper recognizes. The freight, the trucks and the relationships stay as they are.',
+  },
+  {
+    q: 'What is a direct shipper contract?',
+    a: 'A contract to haul freight for a shipper with no broker in between, so the 15 to 25% broker spread stays with your fleet. We find the shippers on your lanes and negotiate the terms. You approve every deal.',
+  },
+  {
+    q: 'What do you need from me to start?',
+    a: 'Your current lane sheet: routes, rates, equipment and who you haul for on each lane. The spreadsheet you already keep is enough.',
+  },
+]
 
 const LANE_STEPS = [
   { when: 'You send', title: 'Your Current Lane Sheet', body: 'Routes, rates, equipment and the broker or shipper on each lane. The spreadsheet you already keep is enough.' },
@@ -30,11 +56,18 @@ const RESULTS = [
 export default function RevenueGrowthPage() {
   return (
     <>
+      <JsonLd
+        data={[
+          breadcrumbSchema([{ name: 'Lane Rates and Direct Shipper Contracts', path: '/services/revenue-growth' }]),
+          serviceSchema('Freight lane rate renegotiation and direct shipper contracts', DESCRIPTION, '/services/revenue-growth'),
+          faqSchema(FAQS),
+        ]}
+      />
       <PageHero
         title="Better Rates on Your Lanes, and More Freight Without a Broker"
-        intro="Two ways we grow revenue on the trucks you already run: renegotiating the rates on your current lanes, and building direct shipper contracts that keep the broker's margin in your business."
+        intro="The GTC Group grows revenue on the trucks you already run in two ways: we renegotiate the rates on your current lanes with brokers and shippers, and we win direct shipper contracts that keep the broker's margin in your business."
       >
-        <Link href="/book-call" className="btn btn-primary">Book a Lane Review</Link>
+        <Link href="/book-call" className="btn btn-primary">Request a Savings Review</Link>
       </PageHero>
 
       {/* Lane renegotiation */}
@@ -126,6 +159,8 @@ export default function RevenueGrowthPage() {
           </dl>
         </div>
       </section>
+
+      <FaqSection title="Lane Rate Questions" faqs={FAQS} tone="white" />
 
       <CtaBand title="Send Us Your Lane Sheet" body="Bring your current lanes to a 30-minute call. We show you which ones are underpriced and what direct contracts could replace." />
     </>

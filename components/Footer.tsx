@@ -13,9 +13,10 @@ const COLUMNS = [
   {
     title: 'Company',
     links: [
+      { href: '/about', label: 'About' },
       { href: '/team', label: 'Team' },
       { href: '/blog', label: 'Insights' },
-      { href: '/book-call', label: 'Book a Consultation' },
+      { href: '/book-call', label: 'Request a Savings Review' },
     ],
   },
 ]
@@ -27,7 +28,7 @@ export default function Footer() {
         <div className="col-span-2 max-w-[320px] md:col-span-1">
           <Logo size="lg" />
           <p className="mt-6 text-[15px] leading-relaxed text-white/55">
-            Carrier advisory for established fleets. Lane rate negotiation, pooled purchasing and direct shipper contracts.
+            Logistics consulting for trucking fleets: lane rate negotiation, direct shipper contracts and lower insurance, fuel and maintenance costs.
           </p>
         </div>
 
@@ -49,6 +50,10 @@ export default function Footer() {
         <div className="col-span-2 md:col-span-1">
           <h2 className="font-body text-[14px] font-medium text-gold-400">Contact</h2>
           <ul className="mt-4 space-y-3 text-[15px]">
+            <li className="text-white/65">
+              Gainesville, Georgia
+              <span className="block text-white/45">Serving routes across the U.S. and worldwide</span>
+            </li>
             <li>
               <a href="tel:7705332544" className="num text-white/65 transition-colors hover:text-white">(770) 533-2544</a>
             </li>

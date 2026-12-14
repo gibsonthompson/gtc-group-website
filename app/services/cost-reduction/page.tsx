@@ -1,12 +1,38 @@
 import Link from 'next/link'
 import PageHero from '@/components/PageHero'
 import CtaBand from '@/components/CtaBand'
+import FaqSection from '@/components/FaqSection'
+import JsonLd from '@/components/JsonLd'
+import { breadcrumbSchema, faqSchema, serviceSchema, type Faq } from '@/lib/site'
 
 export const metadata = {
-  title: 'Insurance, Fuel and Maintenance Cost Reduction | The GTC Group',
+  title: 'Trucking Cost Reduction: Insurance, Fuel and Maintenance | The GTC Group',
   description:
-    'Pooled purchasing across our carrier network gets your fleet the pricing tier of a much larger operation on insurance, fuel and maintenance.',
+    'Cut fleet operating costs by $3,000 to $8,000 per truck per year. The GTC Group pools purchasing across carriers to get your fleet large-fleet pricing on trucking insurance, fuel and maintenance.',
+  alternates: { canonical: '/services/cost-reduction' },
 }
+
+const DESCRIPTION =
+  'Trucking insurance, fuel and maintenance cost reduction through pooled purchasing, for fleets of 50 trucks or more.'
+
+const FAQS: Faq[] = [
+  {
+    q: 'How much can a trucking company save on operating costs?',
+    a: 'Typically $3,000 to $8,000 per truck per year across insurance, fuel and maintenance. The worked example on this page comes to about $254,000 to $435,000 a year for a 60-truck fleet.',
+  },
+  {
+    q: 'How does pooled purchasing lower costs?',
+    a: 'Insurers, fuel networks and repair chains price by volume. We negotiate with the combined volume of every carrier we work with, and each carrier gets the pricing that volume earns.',
+  },
+  {
+    q: 'Do I have to change insurers, fuel stops or shops?',
+    a: 'Only where a better rate means a new provider, and only with your approval. Coverage limits and deductibles stay the same, and fuel cards work at thousands of locations nationwide.',
+  },
+  {
+    q: 'What should I bring to the savings review?',
+    a: 'Your current insurance declarations page, a recent fuel report and a few months of shop invoices. With those we can show the gap in dollars on the call.',
+  },
+]
 
 const ROWS = [
   {
@@ -40,11 +66,18 @@ const FLEET = 60
 export default function CostReductionPage() {
   return (
     <>
+      <JsonLd
+        data={[
+          breadcrumbSchema([{ name: 'Operating Cost Reduction', path: '/services/cost-reduction' }]),
+          serviceSchema('Trucking insurance, fuel and maintenance cost reduction', DESCRIPTION, '/services/cost-reduction'),
+          faqSchema(FAQS),
+        ]}
+      />
       <PageHero
         title="Large-Fleet Pricing on Insurance, Fuel and Maintenance"
-        intro="Vendors price by volume. We combine the purchasing of every carrier we work with and negotiate as one buyer, so your trucks get the tier a much larger fleet would. You keep your authority, your coverage and your shops."
+        intro="The GTC Group lowers insurance, fuel and maintenance costs for trucking fleets by $3,000 to $8,000 per truck a year. We combine the purchasing of every carrier we work with and negotiate as one buyer, so your trucks get the tier a much larger fleet would."
       >
-        <Link href="/book-call" className="btn btn-primary">Request a Cost Review</Link>
+        <Link href="/book-call" className="btn btn-primary">Request a Savings Review</Link>
       </PageHero>
 
       <section className="py-20 md:py-28">
@@ -102,6 +135,8 @@ export default function CostReductionPage() {
           </div>
         </div>
       </section>
+
+      <FaqSection title="Operating Cost Questions" faqs={FAQS} />
 
       <CtaBand title="See What Your Fleet Should Be Paying" body="Bring your current policy, a recent fuel report and a few shop invoices. We show you the gap on the call." />
     </>

@@ -8,6 +8,7 @@ import Logo from '@/components/Logo'
 const NAV = [
   { href: '/services/revenue-growth', label: 'Lane Rates' },
   { href: '/services/cost-reduction', label: 'Operating Costs' },
+  { href: '/about', label: 'About' },
   { href: '/team', label: 'Team' },
   { href: '/blog', label: 'Insights' },
 ]
@@ -31,7 +32,7 @@ export default function Header() {
           <Logo />
         </Link>
 
-        <nav className="hidden items-center gap-9 lg:flex" aria-label="Main">
+        <nav className="hidden items-center gap-7 lg:flex xl:gap-9" aria-label="Main">
           {NAV.map((item) => {
             const active = pathname?.startsWith(item.href)
             return (
@@ -45,7 +46,7 @@ export default function Header() {
             )
           })}
           <Link href="/book-call" className="btn btn-primary !min-h-[44px] !px-5 !text-[14px]">
-            Book a Consultation
+            Request a Savings Review
           </Link>
         </nav>
 
@@ -84,7 +85,7 @@ export default function Header() {
           </Link>
           <div className="mt-auto space-y-3">
             <Link href="/book-call" className="btn btn-primary w-full">
-              Book a Consultation
+              Request a Savings Review
             </Link>
             <a href="tel:7705332544" className="btn btn-secondary w-full">
               Call (770) 533-2544

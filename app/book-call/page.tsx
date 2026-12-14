@@ -1,15 +1,20 @@
 import BookingForm from '@/components/BookingForm'
+import JsonLd from '@/components/JsonLd'
 import { fleetSizeFor } from '@/lib/fleet'
+import { breadcrumbSchema } from '@/lib/site'
 
 export const metadata = {
-  title: 'Book a Consultation | The GTC Group',
-  description: 'Schedule a 30-minute call with The GTC Group. We review your lanes, rates and operating costs and show you where the money is.',
+  title: 'Request a Savings Review for Your Fleet | The GTC Group',
+  description:
+    'Tell us what you want to improve: lane rates, insurance, fuel, maintenance or direct shipper freight. The GTC Group calls within one business day and sends a written assessment within 24 hours of the call.',
+  alternates: { canonical: '/book-call' },
 }
 
-const AGENDA = [
-  { title: 'Your Operation', body: 'Fleet size, lanes, broker and shipper mix, and what is costing you the most right now.' },
-  { title: 'Rates and Costs', body: 'A first look at where your lane rates and your insurance, fuel and maintenance spend sit against the market.' },
-  { title: 'Specific Next Steps', body: 'Dollar figures and a plan, whether you work with us or not.' },
+// A real sequence, so it is numbered
+const NEXT = [
+  { title: 'We Call You', body: 'Within one business day, at the time you pick. Thirty minutes on your fleet, lanes and costs.' },
+  { title: 'You Get a Written Assessment', body: 'Within 24 hours of the call: where your rates and costs sit against the market, in dollars.' },
+  { title: 'You Decide', body: 'If the numbers show a clear return, we start. If they do not, we tell you, and you keep the assessment.' },
 ]
 
 export default function BookCallPage({ searchParams }: { searchParams: { trucks?: string } }) {
@@ -18,11 +23,13 @@ export default function BookCallPage({ searchParams }: { searchParams: { trucks?
 
   return (
     <section className="bg-cream-100">
+      <JsonLd data={breadcrumbSchema([{ name: 'Request a Savings Review', path: '/book-call' }])} />
+
       <div className="bg-navy-900 text-white">
         <div className="wrap pb-28 pt-14 md:pb-32 md:pt-20">
-          <h1 className="max-w-[18ch] text-[40px] text-white sm:text-[52px]">Book a 30-Minute Consultation</h1>
+          <h1 className="max-w-[18ch] text-[40px] text-white sm:text-[52px]">Request a Savings Review</h1>
           <p className="mt-5 max-w-[56ch] text-[17px] leading-relaxed text-white/70 md:text-[19px]">
-            Pick a time and we&apos;ll call you. No prep required, though a lane sheet or an insurance declarations page makes the call more useful.
+            Tell us what you want to improve and how big your fleet is. We call you back and show you what it is worth in dollars.
           </p>
         </div>
       </div>
@@ -31,9 +38,9 @@ export default function BookCallPage({ searchParams }: { searchParams: { trucks?
         <BookingForm initialFleetSize={initialFleetSize} />
 
         <aside className="lg:pt-28">
-          <h2 className="text-[28px]">What We Cover</h2>
+          <h2 className="text-[28px]">What Happens Next</h2>
           <ol className="mt-6 space-y-6">
-            {AGENDA.map((a, i) => (
+            {NEXT.map((a, i) => (
               <li key={a.title} className="flex gap-4">
                 <span className="num flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-gold-500 text-[13px] text-gold-600">
                   {i + 1}

@@ -30,7 +30,7 @@ export default async function BlogIndexPage() {
                 In the meantime, the fastest way to see what we&apos;d find in your operation is a 30-minute call with your lane sheet in hand.
               </p>
               <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-                <Link href="/book-call" className="btn btn-primary">Book a Consultation</Link>
+                <Link href="/book-call" className="btn btn-primary">Request a Savings Review</Link>
                 <Link href="/#services" className="btn btn-outline">See Our Services</Link>
               </div>
             </div>

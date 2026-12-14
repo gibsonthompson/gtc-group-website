@@ -1,11 +1,37 @@
 import PageHero from '@/components/PageHero'
 import WebsiteSignupForm from '@/components/WebsiteSignupForm'
+import FaqSection from '@/components/FaqSection'
+import JsonLd from '@/components/JsonLd'
+import { breadcrumbSchema, faqSchema, serviceSchema, type Faq } from '@/lib/site'
 
 export const metadata = {
-  title: 'Carrier Websites and Google Business Profiles | The GTC Group',
+  title: 'Trucking Company Websites and Google Business Profiles | The GTC Group',
   description:
     'Websites for trucking fleets that pass shipper and broker vetting, take quote requests and bring in driver applications. Plus Google Business Profile setup and management.',
+  alternates: { canonical: '/services/brand-marketing' },
 }
+
+const DESCRIPTION =
+  'Websites and Google Business Profiles for trucking companies that pass shipper and broker vetting and bring in quote requests and driver applications.'
+
+const FAQS: Faq[] = [
+  {
+    q: 'Why does a trucking company need a website?',
+    a: 'Shippers and brokers look a carrier up before awarding freight, and fraud screening has made that check stricter. A missing or thin site can cost you a load before anyone calls.',
+  },
+  {
+    q: 'What does a GTC carrier website include?',
+    a: 'Shipper quote requests, dedicated lane inquiries, MC and DOT verification details, a broker carrier packet on request, driver applications and a managed Google Business Profile.',
+  },
+  {
+    q: 'Do I need to be a GTC advisory client?',
+    a: 'No. Websites are a supporting service. Most clients add one alongside rate and cost work, but any carrier can request one.',
+  },
+  {
+    q: 'How do I get a website started?',
+    a: 'Fill in the request form on this page. We come back within one business day with a proposal, scope and timeline built around your fleet.',
+  },
+]
 
 // Every part of the site has a job: freight in, drivers in, or vetting passed
 const BUILDS = [
@@ -20,6 +46,13 @@ const BUILDS = [
 export default function BrandMarketingPage() {
   return (
     <>
+      <JsonLd
+        data={[
+          breadcrumbSchema([{ name: 'Carrier Websites', path: '/services/brand-marketing' }]),
+          serviceSchema('Trucking company websites and Google Business Profiles', DESCRIPTION, '/services/brand-marketing'),
+          faqSchema(FAQS),
+        ]}
+      />
       <PageHero
         title="A Website That Passes the Check Before the Call"
         intro="Shippers and brokers look a carrier up before awarding freight, and fraud screening has made that check stricter. We build and run the site and Google profile that clear it, and turn visitors into quote requests and driver applications."
@@ -70,6 +103,8 @@ export default function BrandMarketingPage() {
           <WebsiteSignupForm />
         </div>
       </section>
+
+      <FaqSection title="Website Questions" faqs={FAQS} />
     </>
   )
 }

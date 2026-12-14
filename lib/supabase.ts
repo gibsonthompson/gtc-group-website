@@ -17,12 +17,14 @@ export const supabase = createClient(supabaseUrl, serviceKey || process.env.NEXT
 export interface BookingSubmission {
   id?: string
   name: string
+  company?: string | null
   email: string
   phone: string
   fleet_size: string
-  preferred_date: string
+  goals?: string[]
+  preferred_date?: string | null
   preferred_time: string
-  message?: string
+  message?: string | null
   created_at?: string
 }
 

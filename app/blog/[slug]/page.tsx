@@ -67,16 +67,16 @@ export default async function BlogPostPage({ params }: { params: { slug: string 
       dateModified: post.publishDate || today,
       author: {
         '@type': 'Person',
+        '@id': `${SITE}/team/jacob-brewer#person`,
         name: 'Jacob Brewer',
         jobTitle: 'President & CEO',
-        url: `${SITE}/author/jacob-brewer`,
+        url: `${SITE}/team/jacob-brewer`,
         worksFor: { '@type': 'Organization', name: 'The GTC Group' },
       },
       publisher: { '@id': `${SITE}/#organization` },
       mainEntityOfPage: `${SITE}/blog/${post.slug}`,
       wordCount: post.wordCount || undefined,
     },
-    { '@type': 'Organization', '@id': `${SITE}/#organization`, name: 'The GTC Group', url: SITE },
     {
       '@type': 'BreadcrumbList',
       itemListElement: [
@@ -104,7 +104,7 @@ export default async function BlogPostPage({ params }: { params: { slug: string 
           {post.excerpt && <p className="mt-5 text-[18px] leading-relaxed text-white/70">{post.excerpt}</p>}
           <p className="mt-6 text-[14px] text-white/50">
             By{' '}
-            <Link href="/author/jacob-brewer" className="text-white/80 hover:text-white">Jacob Brewer</Link>
+            <Link href="/team/jacob-brewer" className="text-white/80 hover:text-white">Jacob Brewer</Link>
             , {post.date}, {post.readTime}
           </p>
         </div>
@@ -121,7 +121,7 @@ export default async function BlogPostPage({ params }: { params: { slug: string 
             <p className="mt-3 max-w-[56ch] text-[17px] leading-relaxed text-white/70">
               A 30-minute call with your lane sheet and current policies. You leave with specific numbers whether you hire us or not.
             </p>
-            <Link href="/book-call" className="btn btn-primary mt-6">Book a Consultation</Link>
+            <Link href="/book-call" className="btn btn-primary mt-6">Request a Savings Review</Link>
           </div>
         </div>
       </section>

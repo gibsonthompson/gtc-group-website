@@ -2,6 +2,8 @@ import type { Metadata, Viewport } from 'next'
 import localFont from 'next/font/local'
 import './globals.css'
 import LayoutWrapper from '@/components/LayoutWrapper'
+import JsonLd from '@/components/JsonLd'
+import { SITE, organizationSchema, websiteSchema } from '@/lib/site'
 
 // Matched to the logo: Garamond-style wordmark over a light geometric sans.
 // Self-hosted from app/fonts so builds never depend on downloading from Google.
@@ -23,10 +25,20 @@ const jost = localFont({
 })
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://www.globaltransportconsultinggroup.com'),
-  title: 'The GTC Group | Carrier Advisory for Established Fleets',
+  metadataBase: new URL(SITE.url),
+  title: 'Logistics Consulting for Trucking Fleets | The GTC Group, Gainesville, GA',
   description:
-    'The GTC Group renegotiates lane rates, lowers insurance, fuel and maintenance costs through pooled purchasing, and builds direct shipper contracts for established trucking fleets.',
+    'The GTC Group is a logistics consulting firm in Gainesville, Georgia. We renegotiate freight lane rates, cut insurance, fuel and maintenance costs, and win direct shipper contracts for trucking fleets on U.S. and international routes.',
+  applicationName: SITE.name,
+  openGraph: {
+    type: 'website',
+    siteName: SITE.name,
+    locale: 'en_US',
+    url: SITE.url,
+  },
+  twitter: { card: 'summary_large_image' },
+  robots: { index: true, follow: true, 'max-snippet': -1, 'max-image-preview': 'large' },
+  category: 'business',
   icons: {
     icon: '/logo.png',
     apple: '/icons/apple-touch-icon.png',
@@ -51,6 +63,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en" className={`${garamond.variable} ${jost.variable}`}>
       <body className="font-body">
+        <JsonLd data={[organizationSchema(), websiteSchema()]} />
         <LayoutWrapper>{children}</LayoutWrapper>
       </body>
     </html>
